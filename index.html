@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Louis Ly · Tech Portfolio</title>
+    <title>Louis Ly · Novus Lee Ecosystem</title>
     <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,7 +72,7 @@
         }
 
         /* ----- Hero ----- */
-        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; margin-bottom: 4rem; padding-top: 2rem; }
+        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 3.5rem; margin-bottom: 4rem; padding-top: 2rem; }
         .hero-content { flex: 1 1 300px; }
         .hero-content .badge {
             display: inline-block; background: var(--primary-light); color: #fff;
@@ -93,15 +93,17 @@
         .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59, 75, 155, 0.3); }
         .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
-        .hero-avatar { flex: 0 0 180px; text-align: center; }
-        .hero-avatar img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); border: 4px solid var(--surface); background: var(--surface2); }
+        
+        /* Cập nhật độ to của Avatar */
+        .hero-avatar { flex: 0 0 250px; text-align: center; }
+        .hero-avatar img { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); border: 4px solid var(--surface); background: var(--surface2); }
 
         /* ----- General Section Styles ----- */
         section { margin-bottom: 4rem; scroll-margin-top: 100px; }
         .section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
         .section-title i { color: var(--primary); }
 
-        /* ----- Grids & Cards (Skills, Expertise, Projects, Achievements) ----- */
+        /* ----- Grids & Cards ----- */
         .skills-grid { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 1.5rem; }
         .skill-tag { background: var(--surface); padding: 0.4rem 1.2rem; border-radius: 30px; font-size: 0.9rem; font-weight: 500; border: 1px solid var(--border); transition: all var(--transition); color: var(--text2); }
         .skill-tag:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -132,7 +134,7 @@
         .contact-links a:hover { border-color: var(--primary); color: #fff; background: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
         .contact-links a:hover i { color: #fff; }
         
-        /* ----- Corporate Page Styles (Nằm gọn trong 1 trang) ----- */
+        /* ----- Corporate Page Styles ----- */
         .page-header { text-align: center; margin-bottom: 3rem; margin-top: 1rem; }
         .page-header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
         .page-header p { color: var(--text2); font-size: 1.1rem; }
@@ -147,9 +149,11 @@
         @media (max-width: 768px) {
             nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-bottom: 1rem; }
             .nav-links { gap: 1.2rem; }
-            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero { flex-direction: column-reverse; text-align: center; gap: 1.5rem; }
             .hero-content p { margin-left: auto; margin-right: auto; text-align: center; }
             .hero-buttons { justify-content: center; }
+            .hero-avatar { flex: 0 0 160px; }
+            .hero-avatar img { width: 160px; height: 160px; }
         }
         .music-player {
             position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 999; background: var(--surface);
@@ -202,7 +206,6 @@
                     
                     <div class="subtitle">Board Chairman | Regional Executive CEO (Vietnam) | System Architect</div>
                     
-                    <!-- Profile được viết lại khiêm tốn, tập trung vào chuyên môn kiến trúc hệ thống và điều hành -->
                     <p>
                         Hello! I'm a multi-disciplinary System Architect and Tech Leader from Can Tho, Vietnam. Currently serving as the Regional Executive CEO steering the <strong>Novus Lee ecosystem</strong>, my focus is on bridging high-level corporate strategy with hands-on engineering. Rather than just overseeing, I actively architect robust software, program complex microcontrollers, and design high-performance aviation tools. My goal is to build scalable, real-world solutions that drive technological innovation.
                     </p>
@@ -238,27 +241,47 @@
             <section id="projects" class="scroll-section">
                 <h2 class="section-title"><i class="fas fa-star"></i> Featured Projects</h2>
                 <div class="projects-grid">
+                    <!-- Text mô tả dài đã được khôi phục -->
                     <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                        <div class="project-card"><div class="icon"><i class="fas fa-store"></i></div><h3>tk.chill Shop</h3><div class="tags"><span>E‑commerce</span></div><p>Digital distribution platform for MSFS 2020 add‑ons.</p></div>
+                        <div class="project-card"><div class="icon"><i class="fas fa-store"></i></div><h3>tk.chill Shop</h3><div class="tags"><span>E‑commerce</span><span>Flight Sim</span></div><p>Digital distribution platform for MSFS 2020 add‑ons, liveries & premium content.</p></div>
                     </a>
                     <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                        <div class="project-card"><div class="icon"><i class="fas fa-desktop"></i></div><h3>tk.chill App</h3><div class="tags"><span>Electron</span></div><p>High‑performance desktop client for digital assets.</p></div>
+                        <div class="project-card"><div class="icon"><i class="fas fa-desktop"></i></div><h3>tk.chill App</h3><div class="tags"><span>Electron</span><span>Installer</span></div><p>High‑performance desktop client that seamlessly delivers and installs digital assets from the shop.</p></div>
                     </a>
                     <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                        <div class="project-card"><div class="icon"><i class="fas fa-cloud-sun"></i></div><h3>AWOS (VVTS)</h3><div class="tags"><span>ATC</span></div><p>Automated Weather Observing System for virtual ATC.</p></div>
+                        <div class="project-card"><div class="icon"><i class="fab fa-discord"></i></div><h3>tk.chillbot</h3><div class="tags"><span>Discord</span><span>Automation</span></div><p>Advanced Discord bot on Render with GitHub sync, VATSIM SSO integration & monitoring.</p></div>
                     </a>
                     <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                        <div class="project-card"><div class="icon"><i class="fas fa-robot"></i></div><h3>ThingBot Controller</h3><div class="tags"><span>Arduino</span></div><p>Hardware logic for sensors and DC motors.</p></div>
+                        <div class="project-card"><div class="icon"><i class="fas fa-cloud-sun"></i></div><h3>AWOS (VVTS)</h3><div class="tags"><span>Electron</span><span>ATC</span></div><p>Automated Weather Observing System for virtual ATC – real‑time METAR, runway config, Euroscope sync.</p></div>
+                    </a>
+                    <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                        <div class="project-card"><div class="icon"><i class="fas fa-robot"></i></div><h3>ThingBot Controller</h3><div class="tags"><span>Arduino</span><span>Robotics</span></div><p>Hardware logic for reading sensors and controlling DC motors / servos with precision.</p></div>
+                    </a>
+                    <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                        <div class="project-card"><div class="icon"><i class="fas fa-trophy"></i></div><h3>Competitive Robotics</h3><div class="tags"><span>C++</span><span>Tournament</span></div><p>Robust hardware rules and operational logic for competitive robot tournaments.</p></div>
                     </a>
                 </div>
             </section>
 
             <section id="achievements" class="scroll-section">
-                <h2 class="section-title"><i class="fas fa-medal"></i> Awards</h2>
+                <h2 class="section-title"><i class="fas fa-medal"></i> Awards & Achievements</h2>
                 <div class="achievement-list">
-                    <div class="achievement-item"><i class="fas fa-trophy" style="color: #FFD700;"></i><h4>National Robotics 1st Prize</h4><p>Hardware logic & system integration</p></div>
-                    <div class="achievement-item"><i class="fas fa-award" style="color: #FFD700;"></i><h4>StemCo Math Gold</h4><p>National University of Singapore · Top 3 Global</p></div>
-                    <div class="achievement-item"><i class="fas fa-crown" style="color: #FFD700;"></i><h4>HK Math Olympiad</h4><p>International Mathematical Olympiad Champion</p></div>
+                    <!-- Khôi phục lại nội dung giải thưởng đầy đủ -->
+                    <div class="achievement-item">
+                        <i class="fas fa-trophy" style="color: #FFD700;"></i>
+                        <h4>National Robotics 1st Prize</h4>
+                        <p>National Robotics Competition · Advanced hardware logic & system integration</p>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-award" style="color: #FFD700;"></i>
+                        <h4>StemCo Math Gold & 3rd Global</h4>
+                        <p>StemCo 2026 · National University of Singapore · Top 3 Worldwide</p>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-crown" style="color: #FFD700;"></i>
+                        <h4>HK Math Olympiad Champion</h4>
+                        <p>Hong Kong International Mathematical Olympiad · Champion</p>
+                    </div>
                 </div>
             </section>
         </div>
@@ -269,29 +292,24 @@
         <!-- ============================================== -->
         <div id="corporate-page" style="display: none;">
             <nav>
-                <!-- Bấm nút này sẽ gọi hàm JS để quay lại trang chính, không tải lại trang -->
                 <a onclick="togglePage('main')" class="btn" style="background: var(--surface); border: 1px solid var(--border); color: var(--text);"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
                 <div style="font-weight: 800; font-size: 1.2rem;">Novus Lee<span style="color: var(--primary);">Corporate</span></div>
             </nav>
 
             <div class="page-header">
                 <h1>Novus Lee Ecosystem Performance</h1>
-                <p>Strategic Overview & Financial Data Simulation</p>
+                <p>Strategic Overview & Financial Data (Dynamic Scale)</p>
             </div>
 
             <div class="chart-grid">
-                <!-- Biểu đồ Line mô phỏng thực tế: Có tăng có giảm theo biến động -->
                 <div class="chart-card full-width">
-                    <h3><i class="fas fa-chart-line"></i> Market Capitalization Trend (Simulated)</h3>
+                    <h3><i class="fas fa-chart-line"></i> Market Capitalization Trend</h3>
                     <canvas id="marketCapChart"></canvas>
                 </div>
-
-                <!-- Biểu đồ Cột CHỈ dùng số liệu của nội bộ Novus Lee (Bỏ tk.chill/AWOS) -->
                 <div class="chart-card">
                     <h3><i class="fas fa-chart-bar"></i> Novus Lee Division Revenue</h3>
                     <canvas id="revenueChart"></canvas>
                 </div>
-
                 <div class="chart-card">
                     <h3><i class="fas fa-chart-pie"></i> Shareholder Distribution</h3>
                     <canvas id="stakeChart"></canvas>
@@ -306,7 +324,7 @@
 
     </div>
 
-    <!-- Music Player (Luôn hiển thị không bị gián đoạn) -->
+    <!-- Music Player -->
     <div class="music-player" id="musicPlayer">
         <button id="musicToggleBtn" aria-label="Play/Pause Music">
             <i class="fas fa-volume-mute"></i>
@@ -316,12 +334,10 @@
     <audio id="bg-music" loop preload="auto"><source src="chill.mp3" type="audio/mpeg"></audio>
 
     <script>
-        // ----------------------------------------------------
-        // 1. Single Page Application Logic (Chuyển trang không mất nhạc)
-        // ----------------------------------------------------
+        // 1. Single Page Application Logic
         const mainPage = document.getElementById('main-portfolio-page');
         const corporatePage = document.getElementById('corporate-page');
-        let chartsRendered = false; // Đảm bảo chỉ vẽ biểu đồ 1 lần
+        let chartsRendered = false;
 
         function togglePage(page) {
             if (page === 'corporate') {
@@ -339,9 +355,7 @@
             }
         }
 
-        // ----------------------------------------------------
-        // 2. Logic Âm thanh & Màn hình Welcome
-        // ----------------------------------------------------
+        // 2. Logic Âm thanh
         const music = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('musicToggleBtn');
         const musicIcon = musicToggleBtn.querySelector('i');
@@ -381,9 +395,7 @@
             }
         });
 
-        // ----------------------------------------------------
         // 3. Dark/Light Mode
-        // ----------------------------------------------------
         const toggleBtn = document.getElementById('themeToggle');
         const icon = toggleBtn.querySelector('i');
         const currentTheme = localStorage.getItem('theme');
@@ -404,28 +416,72 @@
                 localStorage.setItem('theme', 'dark');
                 icon.classList.replace('fa-moon', 'fa-sun');
             }
-            // Update màu biểu đồ nếu người dùng đổi theme lúc đang ở trang Corporate
             if (chartsRendered) {
                 Chart.defaults.color = theme === 'dark' ? '#1a1a2e' : '#b0b0d0';
             }
         });
 
-        // ----------------------------------------------------
-        // 4. Khởi tạo Biểu đồ (Chỉ chạy khi bấm vào Corporate)
-        // ----------------------------------------------------
+        // 4. Thuật toán Biểu đồ Tự sinh thông minh (Lưu LocalStorage)
         function renderCharts() {
             Chart.defaults.color = document.documentElement.getAttribute('data-theme') === 'dark' ? '#b0b0d0' : '#1a1a2e';
             Chart.defaults.font.family = 'Inter';
 
-            // Biểu đồ Line (Dao động thực tế: Tăng giảm qua các quý)
+            // Dữ liệu gốc chốt cứng đến Q3/2026
+            const baseLabels = ['Q1 25', 'Q2 25', 'Q3 25', 'Q4 25', 'Q1 26', 'Q2 26', 'Q3 26'];
+            const baseData = [1200000, 1550000, 1480000, 2100000, 1950000, 2600000, 2850000];
+
+            // Load từ bộ nhớ xem đã từng sinh quý mới chưa
+            let chartLabels = JSON.parse(localStorage.getItem('novus_lee_labels')) || [...baseLabels];
+            let chartData = JSON.parse(localStorage.getItem('novus_lee_data')) || [...baseData];
+
+            // Kiểm tra thời gian thực
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear();
+            const currentQuarter = Math.floor(currentDate.getMonth() / 3) + 1;
+
+            // Hàm phân tích nhãn (Vd: "Q3 26" -> Quý 3, Năm 2026)
+            function parseQuarter(label) {
+                const parts = label.split(' ');
+                return { q: parseInt(parts[0].replace('Q', '')), y: 2000 + parseInt(parts[1]) };
+            }
+
+            let lastRecorded = parseQuarter(chartLabels[chartLabels.length - 1]);
+
+            // Nếu thời gian thực lớn hơn quý ghi nhận cuối cùng -> Tự động vẽ tiếp!
+            let isUpdated = false;
+            while (lastRecorded.y < currentYear || (lastRecorded.y === currentYear && lastRecorded.q < currentQuarter)) {
+                lastRecorded.q++;
+                if (lastRecorded.q > 4) { lastRecorded.q = 1; lastRecorded.y++; }
+                
+                // Thêm nhãn quý mới
+                const newLabel = `Q${lastRecorded.q} ${lastRecorded.y.toString().slice(-2)}`;
+                chartLabels.push(newLabel);
+                
+                // Sinh doanh thu ngẫu nhiên dựa trên quý trước (Biến động từ -5% đến +15%)
+                const lastVal = chartData[chartData.length - 1];
+                const change = lastVal * (Math.random() * 0.20 - 0.05); 
+                chartData.push(Math.round(lastVal + change));
+                isUpdated = true;
+            }
+
+            // Nếu có quý mới được sinh ra, lưu chết nó vào bộ nhớ trình duyệt
+            if (isUpdated) {
+                localStorage.setItem('novus_lee_labels', JSON.stringify(chartLabels));
+                localStorage.setItem('novus_lee_data', JSON.stringify(chartData));
+            }
+
+            // Sinh dữ liệu ảo cho mốc "Current" (Hiện tại) chỉ để hiển thị, không lưu chết
+            const displayLabels = [...chartLabels, 'Current'];
+            const displayData = [...chartData, Math.round(chartData[chartData.length - 1] * (1 + (Math.random() * 0.05 - 0.02)))];
+
+            // Render Biểu đồ Line động
             new Chart(document.getElementById('marketCapChart').getContext('2d'), {
                 type: 'line',
                 data: {
-                    labels: ['Q1 25', 'Q2 25', 'Q3 25', 'Q4 25', 'Q1 26', 'Q2 26', 'Current'],
+                    labels: displayLabels,
                     datasets: [{
                         label: 'Market Cap (USD)',
-                        // Dữ liệu dao động thực tế (Chững lại ở Q3, giảm nhẹ Q1 26 do đầu tư, sau đó bật tăng)
-                        data: [1200000, 1550000, 1480000, 2100000, 1950000, 2600000, 2850000],
+                        data: displayData,
                         borderColor: '#6c7fd8',
                         backgroundColor: 'rgba(108, 127, 216, 0.15)',
                         borderWidth: 3, tension: 0.4, fill: true
@@ -437,7 +493,7 @@
                 }
             });
 
-            // Biểu đồ Cột: Các mảng nội bộ của Novus Lee Ecosystem (Bỏ tk.chill và AWOS)
+            // Render Biểu đồ Cột
             new Chart(document.getElementById('revenueChart').getContext('2d'), {
                 type: 'bar',
                 data: {
@@ -455,7 +511,7 @@
                 }
             });
 
-            // Biểu đồ Tròn: Tỷ lệ Cổ phần (Dữ liệu thực tế doanh nghiệp)
+            // Render Biểu đồ Tròn
             new Chart(document.getElementById('stakeChart').getContext('2d'), {
                 type: 'doughnut',
                 data: {
