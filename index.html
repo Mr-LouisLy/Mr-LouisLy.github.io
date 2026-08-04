@@ -517,6 +517,15 @@
 </head>
 <body>
 
+	<!-- Màn hình Welcome lách luật Autoplay -->
+    <div id="welcome-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f0f1a; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; transition: opacity 0.5s ease;">
+        <h2 style="font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;">Hello! I'm Louis Ly</h2>
+        <p style="color: #b0b0d0; margin-bottom: 2rem;">Ready to explore my tech ecosystem?</p>
+        <button id="enterBtn" style="padding: 12px 30px; font-size: 1.1rem; cursor: pointer; background: #3b4b9b; color: white; border: none; border-radius: 30px; font-weight: 600; box-shadow: 0 8px 24px rgba(59, 75, 155, 0.4); transition: transform 0.2s;">
+            <i class="fas fa-rocket"></i> Enter Portfolio
+        </button>
+    </div>
+
     <!-- Theme Toggle -->
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <i class="fas fa-moon"></i>
@@ -742,6 +751,20 @@
 
 
     <script>
+		// Lách luật: Click nút Enter để tắt Welcome Screen và bật nhạc
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        const enterBtn = document.getElementById('enterBtn');
+
+        enterBtn.addEventListener('click', () => {
+            // 1. Làm mờ và ẩn màn hình Welcome
+            welcomeOverlay.style.opacity = '0';
+            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 500);
+
+            // 2. Kích hoạt phát nhạc ngay lập tức
+            music.play();
+            isPlaying = true;
+            musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+        });
 		// ----- Logic phát nhạc nền -----
         const music = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('musicToggleBtn');
