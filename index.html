@@ -462,11 +462,12 @@
         @media (max-width: 480px) {
             .projects-grid, .expertise-grid { grid-template-columns: 1fr; }
         }
-	/* ----- Music Player (Góc dưới bên trái) ----- */
+
+        /* ----- Music Player (Góc dưới bên trái) ----- */
         .music-player {
             position: fixed;
             bottom: 1.5rem;
-            left: 1.5rem; /* Đặt ở bên trái để không bị trùng với nút Dark Mode */
+            left: 1.5rem;
             z-index: 999;
             background: var(--surface);
             border: 1px solid var(--border);
@@ -500,7 +501,6 @@
             color: var(--primary);
             background: var(--surface2);
         }
-        /* Hiệu ứng trượt thanh âm lượng */
         #volumeSlider {
             width: 0;
             opacity: 0;
@@ -517,7 +517,7 @@
 </head>
 <body>
 
-	<!-- Màn hình Welcome lách luật Autoplay -->
+    <!-- Màn hình Welcome lách luật Autoplay -->
     <div id="welcome-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f0f1a; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; transition: opacity 0.5s ease;">
         <h2 style="font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;">Hello! I'm Louis Ly</h2>
         <p style="color: #b0b0d0; margin-bottom: 2rem;">Ready to explore my tech ecosystem?</p>
@@ -551,7 +551,7 @@
                 <h1>Ly Thuc Duy <span class="highlight">(Louis Ly)</span></h1>
                 <div class="subtitle">Software Developer · Hardware Engineer · Full‑Stack · IoT &amp; Robotics</div>
                 <p>
-                   Hello! I'm a multi-disciplinary tech innovator from Can Tho, Vietnam. My expertise spans across software engineering, hardware design, and aviation systems. Whether I'm building out the tk.chill ecosystem, coding microcontrollers, or developing virtual ATC tools, my goal is always to deliver high-performance, impactful solutions.
+                    Hello! I'm a multi-disciplinary tech innovator from Can Tho, Vietnam. My expertise spans across software engineering, hardware design, and aviation systems. Whether I'm building out the tk.chill ecosystem, coding microcontrollers, or developing virtual ATC tools, my goal is always to deliver high-performance, impactful solutions.
                 </p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> See my work</a>
@@ -559,7 +559,6 @@
                 </div>
             </div>
             <div class="hero-avatar">
-                <!-- Tự động lấy ảnh đại diện thật từ tài khoản GitHub -->
                 <img src="https://github.com/Mr-LouisLy.png" alt="Louis Ly" />
             </div>
         </header>
@@ -622,8 +621,6 @@
         <section id="projects" class="scroll-section">
             <h2 class="section-title"><i class="fas fa-star"></i> Featured Projects</h2>
             <div class="projects-grid">
-
-                <!-- Thay href thành link thật tới GitHub thay vì link chết -->
                 <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
                     <div class="project-card">
                         <div class="icon"><i class="fas fa-store"></i></div>
@@ -632,7 +629,6 @@
                         <p>Digital distribution platform for MSFS 2020 add‑ons, liveries &amp; premium content.</p>
                     </div>
                 </a>
-
                 <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
                     <div class="project-card">
                         <div class="icon"><i class="fas fa-desktop"></i></div>
@@ -641,16 +637,14 @@
                         <p>High‑performance desktop client that seamlessly delivers and installs digital assets from the shop.</p>
                     </div>
                 </a>
-
                 <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
                     <div class="project-card">
                         <div class="icon"><i class="fab fa-discord"></i></div>
                         <h3>tk.chillbot</h3>
                         <div class="tags"><span>Discord</span><span>Automation</span></div>
-                        <p>Advanced Discord bot on Render with GitHub sync, VATSIM SSO integration &amp.</p>
+                        <p>Advanced Discord bot on Render with GitHub sync, VATSIM SSO integration &amp; monitoring.</p>
                     </div>
                 </a>
-
                 <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
                     <div class="project-card">
                         <div class="icon"><i class="fas fa-cloud-sun"></i></div>
@@ -659,7 +653,6 @@
                         <p>Automated Weather Observing System for virtual ATC – real‑time METAR, runway config, Euroscope sync.</p>
                     </div>
                 </a>
-
                 <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
                     <div class="project-card">
                         <div class="icon"><i class="fas fa-robot"></i></div>
@@ -668,7 +661,6 @@
                         <p>Hardware logic for reading sensors and controlling DC motors / servos with precision.</p>
                     </div>
                 </a>
-
                 <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
                     <div class="project-card">
                         <div class="icon"><i class="fas fa-trophy"></i></div>
@@ -677,7 +669,6 @@
                         <p>Robust hardware rules and operational logic for competitive robot tournaments.</p>
                     </div>
                 </a>
-
             </div>
         </section>
 
@@ -685,25 +676,21 @@
         <section id="achievements" class="scroll-section">
             <h2 class="section-title"><i class="fas fa-medal"></i> Awards & Achievements</h2>
             <div class="achievement-list">
-                
                 <div class="achievement-item">
                     <i class="fas fa-trophy" style="color: #FFD700;"></i>
                     <h4>National Robotics 1st Prize</h4>
                     <p>National Robotics Competition · Advanced hardware logic & system integration</p>
                 </div>
-
                 <div class="achievement-item">
                     <i class="fas fa-award" style="color: #FFD700;"></i>
                     <h4>StemCo Math Gold & 3rd Global</h4>
                     <p>StemCo 2026 · National University of Singapore · Top 3 Worldwide</p>
                 </div>
-
                 <div class="achievement-item">
                     <i class="fas fa-crown" style="color: #FFD700;"></i>
                     <h4>HK Math Olympiad Champion</h4>
                     <p>Hong Kong International Mathematical Olympiad · Champion</p>
                 </div>
-
             </div>
         </section>
 
@@ -712,21 +699,16 @@
             <h2 class="section-title"><i class="fas fa-envelope"></i> Let's Connect</h2>
             <p class="text-muted" style="margin-bottom: 1rem;">I'm always open to discuss new ideas, tech collaborations, or just chat about aviation.</p>
             <div class="contact-links">
-                <!-- Các kênh liên lạc chính -->
                 <a href="mailto:lthucduy@gmail.com"><i class="fas fa-envelope"></i> lthucduy@gmail.com</a>
                 <a href="https://github.com/Mr-LouisLy" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                
-                <!-- Mạng xã hội cá nhân (Link thực của bạn) -->
                 <a href="https://www.facebook.com/louisly1201/" target="_blank"><i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook</a>
                 <a href="https://www.instagram.com/ly_thuc_duy/" target="_blank"><i class="fab fa-instagram" style="color: #E4405F;"></i> Instagram</a>
-                
-                <!-- Nền tảng nghề nghiệp & Âm nhạc (Thay "#" bằng link thật của bạn) -->
                 <a href="https://www.linkedin.com/in/louis-ly-175893427" target="_blank"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn</a>
                 <a href="https://open.spotify.com/user/31r4hz2raev5xfojoskwirzw7p5m?si=2f03592721ca4975" target="_blank"><i class="fab fa-spotify" style="color: #1DB954;"></i> Spotify</a>
                 <a href="https://music.apple.com/profile/lthucduy" target="_blank"><i class="fab fa-apple" style="color: #FA243C;"></i> Apple Music</a>
             </div>
         </section>
-	
+    
         <!-- Footer -->
         <footer>
             &copy; 2026 Louis Ly · Built with <i class="fas fa-heart" style="color: var(--accent);"></i>
@@ -734,52 +716,45 @@
 
     </div>
 
-<!-- Music Player (Góc dưới bên trái) -->
-        <div class="music-player" id="musicPlayer">
-            <button id="musicToggleBtn" aria-label="Play/Pause Music">
-                <i class="fas fa-volume-mute"></i>
-            </button>
-            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.3" aria-label="Volume" />
-        </div>
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button id="musicToggleBtn" aria-label="Play/Pause Music">
+            <i class="fas fa-volume-mute"></i>
+        </button>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.3" aria-label="Volume" />
+    </div>
 
-        <!-- File nhạc nền Lo-fi Chill (Nguồn: Pixabay Royalty-free) -->
-        <!-- Đổi sang nguồn nhạc của Mixkit (Cho phép nhúng trực tiếp không bị lỗi) -->
-    <!-- Nhạc chạy trực tiếp từ thư mục gốc, không phụ thuộc mạng -->
     <audio id="bg-music" loop preload="auto">
         <source src="chill.mp3" type="audio/mpeg">
     </audio>
 
-
     <script>
-        // ----- 1. Khai báo các biến DOM trước tiên -----
+        // 1. Khai báo DOM & Âm thanh
         const music = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('musicToggleBtn');
         const musicIcon = musicToggleBtn.querySelector('i');
         const volumeSlider = document.getElementById('volumeSlider');
         let isPlaying = false;
 
-        // Setup âm lượng mặc định 30%
         music.volume = 0.3;
 
-        // ----- 2. Xử lý màn hình chào mừng (Welcome Overlay) -----
+        // 2. Màn hình chào mừng (Welcome Screen)
         const welcomeOverlay = document.getElementById('welcome-overlay');
         const enterBtn = document.getElementById('enterBtn');
 
         enterBtn.addEventListener('click', () => {
-            // 1. Làm mờ và ẩn màn hình Welcome
             welcomeOverlay.style.opacity = '0';
             setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 500);
 
-            // 2. Kích hoạt phát nhạc ngay lập tức theo đúng chuẩn lách luật
             music.play().then(() => {
                 isPlaying = true;
                 musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
             }).catch(error => {
-                console.log("Autoplay blocked or error: ", error);
+                console.log("Autoplay error:", error);
             });
         });
 
-        // ----- 3. Logic phát nhạc nền qua nút loa ở góc -----
+        // 3. Nút loa ở góc dưới
         musicToggleBtn.addEventListener('click', () => {
             if (isPlaying) {
                 music.pause();
@@ -791,7 +766,6 @@
             isPlaying = !isPlaying;
         });
 
-        // Điều chỉnh âm lượng bằng thanh kéo
         volumeSlider.addEventListener('input', (e) => {
             music.volume = e.target.value;
             if (music.volume == 0) {
@@ -801,7 +775,7 @@
             }
         });
 
-        // ----- 4. Dark / Light mode toggle -----
+        // 4. Dark / Light mode toggle
         const toggleBtn = document.getElementById('themeToggle');
         const icon = toggleBtn.querySelector('i');
 
@@ -824,7 +798,7 @@
             }
         });
 
-        // ----- 5. Tự động Highlight thanh menu khi cuộn chuột (ScrollSpy) -----
+        // 5. ScrollSpy (Highlight Menu)
         const sections = document.querySelectorAll('.scroll-section');
         const navLinks = document.querySelectorAll('.nav-item');
 
@@ -832,7 +806,6 @@
             let current = '';
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
                 if (scrollY >= (sectionTop - 200)) {
                     current = section.getAttribute('id');
                 }
