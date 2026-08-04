@@ -25,10 +25,3 @@ Welcome to the open-source repository of my personal portfolio! This website ser
 * **Assets:** FontAwesome 6 (Icons), Google Fonts (Inter)
 * **Deployment:** CI/CD via GitHub Pages
 
-## 🚀 Local Setup
-
-To run this project locally, you don't need any complex build tools or package managers.
-
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/Mr-LouisLy/Mr-LouisLy.github.io.git](https://github.com/Mr-LouisLy/Mr-LouisLy.github.io.git)
