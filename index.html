@@ -712,7 +712,7 @@
                 <a href="https://www.instagram.com/ly_thuc_duy/" target="_blank"><i class="fab fa-instagram" style="color: #E4405F;"></i> Instagram</a>
                 
                 <!-- Nền tảng nghề nghiệp & Âm nhạc (Thay "#" bằng link thật của bạn) -->
-                <a href="www.linkedin.com/in/louis-ly-175893427" target="_blank"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn</a>
+                <a href="https://www.linkedin.com/in/louis-ly-175893427" target="_blank"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn</a>
                 <a href="https://open.spotify.com/user/31r4hz2raev5xfojoskwirzw7p5m?si=2f03592721ca4975" target="_blank"><i class="fab fa-spotify" style="color: #1DB954;"></i> Spotify</a>
                 <a href="https://music.apple.com/profile/lthucduy" target="_blank"><i class="fab fa-apple" style="color: #FA243C;"></i> Apple Music</a>
             </div>
@@ -742,6 +742,37 @@
 
 
     <script>
+		// ----- Logic phát nhạc nền -----
+        const music = document.getElementById('bg-music');
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const musicIcon = musicToggleBtn.querySelector('i');
+        const volumeSlider = document.getElementById('volumeSlider');
+        let isPlaying = false;
+
+        // Setup âm lượng mặc định 30%
+        music.volume = 0.3;
+
+        // Bật/tắt nhạc
+        musicToggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+            } else {
+                music.play();
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Điều chỉnh âm lượng bằng thanh kéo
+        volumeSlider.addEventListener('input', (e) => {
+            music.volume = e.target.value;
+            if (music.volume == 0) {
+                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+            } else if (isPlaying) {
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }
+        });
         // Dark / Light mode toggle
         const toggleBtn = document.getElementById('themeToggle');
         const icon = toggleBtn.querySelector('i');
