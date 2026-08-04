@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corporate Performance · Louis Ly</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Thư viện Chart.js để vẽ biểu đồ -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CSS dùng chung với trang chủ để giữ độ đồng bộ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8faff; --surface: #ffffff; --surface2: #f1f4fa;
+            --text: #1a1a2e; --text2: #4a4a6a; --primary: #3b4b9b;
+            --primary-light: #6c7fd8; --border: #dce1ed;
+            --shadow: 0 8px 24px rgba(0, 20, 60, 0.08); --radius: 16px;
+        }
+        [data-theme="dark"] {
+            --bg: #0f0f1a; --surface: #1a1a2e; --surface2: #252540;
+            --text: #f0f0f8; --text2: #b0b0d0; --primary: #7c8fd9;
+            --primary-light: #a8b8f0; --border: #3a3a5a;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text);
+            padding: 0 1.5rem 4rem; transition: background 0.3s, color 0.3s;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* Navigation (Nút Back) */
+        nav {
+            padding: 1.5rem 0; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 3rem;
+        }
+        .btn-back {
+            text-decoration: none; color: var(--text); font-weight: 600;
+            display: flex; align-items: center; gap: 0.5rem;
+            background: var(--surface); padding: 0.5rem 1.2rem; border-radius: 30px;
+            border: 1px solid var(--border); transition: 0.3s;
+        }
+        .btn-back:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Tiêu đề trang */
+        .page-header { text-align: center; margin-bottom: 3rem; }
+        .page-header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .page-header p { color: var(--text2); font-size: 1.1rem; }
+
+        /* Lưới chứa Biểu đồ */
+        .chart-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;
+        }
+        .chart-card {
+            background: var(--surface); padding: 1.5rem; border-radius: var(--radius);
+            box-shadow: var(--shadow); border: 1px solid var(--border);
+        }
+        .chart-card h3 {
+            font-size: 1.2rem; margin-bottom: 1rem; color: var(--primary);
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        canvas { width: 100% !important; height: auto !important; max-height: 300px; }
+        
+        /* Box to cho biểu đồ Line */
+        .full-width { grid-column: 1 / -1; }
+        .full-width canvas { max-height: 400px; }
+    </style>
+</head>
+<body data-theme="dark"> <!-- Mặc định Dark Mode cho ngầu -->
+
+    <div class="container">
+        <nav>
+            <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+            <div style="font-weight: 800; font-size: 1.2rem;">Corporate<span style="color: var(--primary);">Data</span></div>
+        </nav>
+
+        <div class="page-header">
+            <h1>Ecosystem Market Performance</h1>
+            <p>Board Chairman & Regional Executive CEO: <strong>Louis Ly (80% Stake)</strong></p>
+        </div>
+
+        <div class="chart-grid">
+            
+            <!-- Biểu đồ Đường (Line): Vốn thị trường -->
+            <div class="chart-card full-width">
+                <h3><i class="fas fa-chart-line"></i> Market Capitalization Growth (Q1 - Q3)</h3>
+                <canvas id="marketCapChart"></canvas>
+            </div>
+
+            <!-- Biểu đồ Cột (Bar): Doanh thu các mảng -->
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-bar"></i> Division Revenue</h3>
+                <canvas id="revenueChart"></canvas>
+            </div>
+
+            <!-- Biểu đồ Tròn (Pie): Tỷ lệ cổ phần -->
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-pie"></i> Shareholder Distribution</h3>
+                <canvas id="stakeChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+   <script>
+        // Set màu chữ của biểu đồ theo Theme Dark
+        Chart.defaults.color = '#b0b0d0';
+        Chart.defaults.font.family = 'Inter';
+
+        // 1. Biểu đồ đoạn thẳng (Line Chart) - Vốn thị trường tăng trưởng phi mã
+        const ctxLine = document.getElementById('marketCapChart').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                // Giả lập các mốc thời gian từ đầu năm ngoái đến hiện tại
+                labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Current'],
+                datasets: [{
+                    label: 'Market Cap (USD)',
+                    // Giả lập dòng vốn tăng trưởng bùng nổ lên mốc hàng triệu đô
+                    data: [150000, 280000, 540000, 980000, 1850000, 3200000, 4750000, 5200000],
+                    borderColor: '#6c7fd8',
+                    backgroundColor: 'rgba(108, 127, 216, 0.2)',
+                    borderWidth: 3,
+                    tension: 0.4, // Làm cong đường nối nhìn rất mượt
+                    fill: true
+                }]
+            },
+            options: { 
+                responsive: true, 
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + (value / 1000000).toFixed(1) + 'M'; // Hiển thị dạng $1.5M
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Biểu đồ cột (Bar Chart) - Doanh thu theo hệ sinh thái
+        const ctxBar = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Novus Lee Core', 'tk.chill Shop', 'Aviation (AWOS)', 'Robotics & IoT'],
+                datasets: [{
+                    label: 'Revenue (USD)',
+                    // Doanh thu tương ứng với từng mảng
+                    data: [1250000, 850000, 420000, 680000], 
+                    backgroundColor: ['#e94f4f', '#3b4b9b', '#6c7fd8', '#252540'],
+                    borderRadius: 8
+                }]
+            },
+            options: { 
+                responsive: true, 
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + (value / 1000) + 'k'; // Hiển thị dạng $500k
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3. Biểu đồ tròn (Doughnut Chart) - Quyền lực 80% cổ phần
+        const ctxPie = document.getElementById('stakeChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: ['Louis Ly (Novus Lee Chairman)', 'Angel Investors', 'Partners & Board'],
+                datasets: [{
+                    data: [80, 12, 8], // 80% của bạn, còn lại chia nhỏ
+                    backgroundColor: ['#e94f4f', '#6c7fd8', '#252540'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: { 
+                responsive: true, 
+                plugins: { 
+                    legend: { position: 'bottom' } 
+                },
+                cutout: '70%' // Làm rỗng ở giữa tạo viền sang trọng
+            }
+        });
+    </script>
+</body>
+</html>
