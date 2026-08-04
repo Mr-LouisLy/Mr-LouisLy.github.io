@@ -751,21 +751,7 @@
 
 
     <script>
-		// Lách luật: Click nút Enter để tắt Welcome Screen và bật nhạc
-        const welcomeOverlay = document.getElementById('welcome-overlay');
-        const enterBtn = document.getElementById('enterBtn');
-
-        enterBtn.addEventListener('click', () => {
-            // 1. Làm mờ và ẩn màn hình Welcome
-            welcomeOverlay.style.opacity = '0';
-            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 500);
-
-            // 2. Kích hoạt phát nhạc ngay lập tức
-            music.play();
-            isPlaying = true;
-            musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
-        });
-		// ----- Logic phát nhạc nền -----
+        // ----- 1. Khai báo các biến DOM trước tiên -----
         const music = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('musicToggleBtn');
         const musicIcon = musicToggleBtn.querySelector('i');
@@ -775,7 +761,25 @@
         // Setup âm lượng mặc định 30%
         music.volume = 0.3;
 
-        // Bật/tắt nhạc
+        // ----- 2. Xử lý màn hình chào mừng (Welcome Overlay) -----
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        const enterBtn = document.getElementById('enterBtn');
+
+        enterBtn.addEventListener('click', () => {
+            // 1. Làm mờ và ẩn màn hình Welcome
+            welcomeOverlay.style.opacity = '0';
+            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 500);
+
+            // 2. Kích hoạt phát nhạc ngay lập tức theo đúng chuẩn lách luật
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }).catch(error => {
+                console.log("Autoplay blocked or error: ", error);
+            });
+        });
+
+        // ----- 3. Logic phát nhạc nền qua nút loa ở góc -----
         musicToggleBtn.addEventListener('click', () => {
             if (isPlaying) {
                 music.pause();
@@ -796,7 +800,8 @@
                 musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
             }
         });
-        // Dark / Light mode toggle
+
+        // ----- 4. Dark / Light mode toggle -----
         const toggleBtn = document.getElementById('themeToggle');
         const icon = toggleBtn.querySelector('i');
 
@@ -819,7 +824,7 @@
             }
         });
 
-        // Tự động Highlight thanh menu khi cuộn chuột (ScrollSpy)
+        // ----- 5. Tự động Highlight thanh menu khi cuộn chuột (ScrollSpy) -----
         const sections = document.querySelectorAll('.scroll-section');
         const navLinks = document.querySelectorAll('.nav-item');
 
@@ -841,6 +846,5 @@
             });
         });
     </script>
-
 </body>
 </html>
