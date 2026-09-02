@@ -87,7 +87,6 @@
         .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
         
-        /* Độ to của Avatar */
         .hero-avatar { flex: 0 0 380px; text-align: center; display: flex; justify-content: center; }
         .hero-avatar img { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); border: 8px solid var(--surface); background: var(--surface2); }
 
@@ -172,6 +171,7 @@
             <div class="nav-brand">Louis<span>Ly</span></div>
             <div class="nav-links">
                 <a href="#skills" class="nav-item">Skills</a>
+                <a href="#status" class="nav-item">Status</a>
                 <a href="#projects" class="nav-item">Projects</a>
                 <a href="#achievements" class="nav-item">Achievements</a>
                 <a href="#contact" class="nav-item">Contact</a>
@@ -213,6 +213,34 @@
                     <div class="expertise-card"><h4><i class="fas fa-globe"></i> Software &amp; Web</h4><p>Tkinter, Discord.py, Next-gen Web Architectures</p></div>
                     <div class="expertise-card"><h4><i class="fas fa-plane"></i> Aviation Systems</h4><p>Aurora Client, IVAO/VATSIM ATC Operations</p></div>
                     <div class="expertise-card"><h4><i class="fas fa-microchip"></i> Hardware & Robotics</h4><p>Arduino IDE, ThingBot Controllers, Servo Logic</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KẾT NỐI API TRẠNG THÁI BOT -->
+        <section id="status" class="scroll-section">
+            <h2 class="section-title"><i class="fas fa-server"></i> System Status</h2>
+            <div class="expertise-grid">
+                <!-- Bot 1 -->
+                <div class="expertise-card" style="border-left: 4px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h4><i class="fab fa-node-js"></i> tk.chill (Main Bot)</h4>
+                        <span class="skill-tag" id="bot1-badge" style="background: #e74c3c; color: white; border: none; font-size: 0.75rem; text-transform: uppercase;">Checking...</span>
+                    </div>
+                    <p><strong>Uptime:</strong> <span id="bot1-uptime" style="color: var(--text);">Đang quét dữ liệu...</span></p>
+                    <div style="margin-top: 1rem;">
+                        <a href="changelog.html" target="_blank" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
+                            <i class="fas fa-history"></i> Changelog & Fixes
+                        </a>
+                    </div>
+                </div>
+                <!-- Bot 2 -->
+                <div class="expertise-card" style="border-left: 4px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h4><i class="fab fa-python"></i> tk.chill (Bot 2)</h4>
+                        <span class="skill-tag" id="bot2-badge" style="background: #e74c3c; color: white; border: none; font-size: 0.75rem; text-transform: uppercase;">Checking...</span>
+                    </div>
+                    <p><strong>Uptime:</strong> <span id="bot2-uptime" style="color: var(--text);">Đang quét dữ liệu...</span></p>
                 </div>
             </div>
         </section>
@@ -376,6 +404,44 @@
                 }
             });
         });
+
+        // 4. RADAR QUÉT TRẠNG THÁI BOT TỰ ĐỘNG
+        async function checkBotStatus(url, badgeId, uptimeId) {
+            const badge = document.getElementById(badgeId);
+            const uptimeText = document.getElementById(uptimeId);
+            
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                
+                if (data.status === 'online') {
+                    badge.textContent = 'ONLINE';
+                    badge.style.background = '#2ecc71';
+                    
+                    const hours = Math.floor(data.uptime / 3600);
+                    const minutes = Math.floor((data.uptime % 3600) / 60);
+                    uptimeText.textContent = `${hours} giờ ${minutes} phút trước`;
+                }
+            } catch (e) {
+                badge.textContent = 'OFFLINE';
+                badge.style.background = '#e74c3c';
+                uptimeText.textContent = 'Mất kết nối hoặc đang ngủ';
+            }
+        }
+
+        // THAY BẰNG LINK RENDER THỰC TẾ CỦA BẠN VÀO ĐÂY
+        const BOT1_URL = 'https://tk-chillbot.onrender.com';
+        const BOT2_URL = 'https://tk-admin-bot.onrender.com';
+
+        // Gọi lần đầu khi web vừa tải xong
+        checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime');
+        checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime');
+
+        // Bật Radar tự quét lại sau mỗi 60 giây
+        setInterval(() => {
+            checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime');
+            checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime');
+        }, 60000);
     </script>
 </body>
 </html>
