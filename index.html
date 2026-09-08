@@ -217,31 +217,42 @@
             </div>
         </section>
 
-        <!-- KẾT NỐI API TRẠNG THÁI BOT -->
         <section id="status" class="scroll-section">
             <h2 class="section-title"><i class="fas fa-server"></i> System Status</h2>
             <div class="expertise-grid">
+                
                 <!-- Bot 1 -->
                 <div class="expertise-card" style="border-left: 4px solid var(--primary);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <h4><i class="fab fa-node-js"></i> tk.chill (Main Bot)</h4>
+                        <h4><i class="fab fa-node-js"></i> tk.chill (Main)</h4>
                         <span class="skill-tag" id="bot1-badge" style="background: #e74c3c; color: white; border: none; font-size: 0.75rem; text-transform: uppercase;">Checking...</span>
                     </div>
-                    <p><strong>Uptime:</strong> <span id="bot1-uptime" style="color: var(--text);">Đang quét dữ liệu...</span></p>
-                    <div style="margin-top: 1rem;">
-                        <a href="changelog.html" target="_blank" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
-                            <i class="fas fa-history"></i> Changelog & Fixes
+                    <p><strong>Status:</strong> <span id="bot1-uptime" style="color: var(--text);">Scanning data...</span></p>
+                    
+                    <!-- Sẽ được hiển thị bằng JS nếu Bot ONLINE -->
+                    <div id="bot1-actions" style="display: none; margin-top: 1rem;">
+                        <a href="changelog.html?bot=main" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
+                            <i class="fas fa-clipboard-list"></i> Changelog & Fixes
                         </a>
                     </div>
                 </div>
+
                 <!-- Bot 2 -->
                 <div class="expertise-card" style="border-left: 4px solid var(--primary);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <h4><i class="fab fa-python"></i> tk.chill (Bot 2)</h4>
+                        <h4><i class="fab fa-python"></i> tk.chill (Admin)</h4>
                         <span class="skill-tag" id="bot2-badge" style="background: #e74c3c; color: white; border: none; font-size: 0.75rem; text-transform: uppercase;">Checking...</span>
                     </div>
-                    <p><strong>Uptime:</strong> <span id="bot2-uptime" style="color: var(--text);">Đang quét dữ liệu...</span></p>
+                    <p><strong>Status:</strong> <span id="bot2-uptime" style="color: var(--text);">Scanning data...</span></p>
+                    
+                    <!-- Sẽ được hiển thị bằng JS nếu Bot ONLINE -->
+                    <div id="bot2-actions" style="display: none; margin-top: 1rem;">
+                        <a href="changelog.html?bot=admin" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
+                            <i class="fas fa-clipboard-list"></i> Changelog & Fixes
+                        </a>
+                    </div>
                 </div>
+
             </div>
         </section>
 
@@ -405,10 +416,11 @@
             });
         });
 
-        // 4. RADAR QUÉT TRẠNG THÁI BOT TỰ ĐỘNG
-        async function checkBotStatus(url, badgeId, uptimeId) {
+        // 4. RADAR - SYSTEM STATUS CHECKER
+        async function checkBotStatus(url, badgeId, uptimeId, actionsId) {
             const badge = document.getElementById(badgeId);
             const uptimeText = document.getElementById(uptimeId);
+            const actionsDiv = document.getElementById(actionsId);
             
             try {
                 const res = await fetch(url);
@@ -416,31 +428,37 @@
                 
                 if (data.status === 'online') {
                     badge.textContent = 'ONLINE';
-                    badge.style.background = '#2ecc71';
+                    badge.style.background = '#2ecc71'; // Green
                     
                     const hours = Math.floor(data.uptime / 3600);
                     const minutes = Math.floor((data.uptime % 3600) / 60);
-                    uptimeText.textContent = `${hours} giờ ${minutes} phút trước`;
+                    uptimeText.textContent = `Online for ${hours}h ${minutes}m`;
+                    
+                    // Hiển thị nút Changelog nếu Online
+                    if (actionsDiv) actionsDiv.style.display = 'block';
+                } else {
+                    throw new Error("Offline status received");
                 }
             } catch (e) {
                 badge.textContent = 'OFFLINE';
-                badge.style.background = '#e74c3c';
-                uptimeText.textContent = 'Mất kết nối hoặc đang ngủ';
+                badge.style.background = '#e74c3c'; // Red
+                uptimeText.textContent = 'Disconnected or sleeping';
+                
+                // Ẩn nút Changelog nếu Offline
+                if (actionsDiv) actionsDiv.style.display = 'none';
             }
         }
 
-        // THAY BẰNG LINK RENDER THỰC TẾ CỦA BẠN VÀO ĐÂY
         const BOT1_URL = 'https://tk-chillbot.onrender.com';
         const BOT2_URL = 'https://tk-admin-bot.onrender.com';
 
-        // Gọi lần đầu khi web vừa tải xong
-        checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime');
-        checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime');
+        // Khởi tạo ban đầu (chú ý truyền thêm ID của actionsDiv)
+        checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime', 'bot1-actions');
+        checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime', 'bot2-actions');
 
-        // Bật Radar tự quét lại sau mỗi 60 giây
         setInterval(() => {
-            checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime');
-            checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime');
+            checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime', 'bot1-actions');
+            checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime', 'bot2-actions');
         }, 60000);
     </script>
 </body>
