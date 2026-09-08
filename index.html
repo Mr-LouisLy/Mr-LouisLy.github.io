@@ -217,39 +217,70 @@
             </div>
         </section>
 
-        <section id="status" class="scroll-section">
+       <section id="status" class="scroll-section">
             <h2 class="section-title"><i class="fas fa-server"></i> System Status</h2>
             <div class="expertise-grid">
                 
-                <!-- Bot 1 -->
-                <div class="expertise-card" style="border-left: 4px solid var(--primary);">
+                <!-- Bot 1: tk.chill (Main) -->
+                <div class="expertise-card" style="border-left: 4px solid var(--primary); display: flex; flex-direction: column;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                         <h4><i class="fab fa-node-js"></i> tk.chill (Main)</h4>
                         <span class="skill-tag" id="bot1-badge" style="background: #e74c3c; color: white; border: none; font-size: 0.75rem; text-transform: uppercase;">Checking...</span>
                     </div>
                     <p><strong>Status:</strong> <span id="bot1-uptime" style="color: var(--text);">Scanning data...</span></p>
                     
-                    <!-- Sẽ được hiển thị bằng JS nếu Bot ONLINE -->
+                    <!-- Nút bấm hiển thị khi Online -->
                     <div id="bot1-actions" style="display: none; margin-top: 1rem;">
-                        <a href="changelog.html?bot=main" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
-                            <i class="fas fa-clipboard-list"></i> Changelog & Fixes
-                        </a>
+                        <button onclick="toggleChangelog('bot1-changelog')" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text); font-family: inherit;">
+                            <i class="fas fa-chevron-down"></i> Changelog & Fixes
+                        </button>
+                    </div>
+
+                    <!-- Khung Nội dung Changelog (Ẩn mặc định) -->
+                    <div id="bot1-changelog" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--surface2); border-radius: 8px; font-size: 0.85rem; border: 1px solid var(--border); text-align: left;">
+                        <h4 style="color: var(--primary-light); margin-bottom: 0.5rem; font-size: 0.95rem;">🚀 Release: Aug - Sep 2026</h4>
+                        
+                        <p style="color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; font-size: 0.8rem;">✨ Features & Integrations</p>
+                        <ul style="padding-left: 1.2rem; margin-bottom: 0.8rem; color: var(--text2);">
+                            <li><strong>VATSIM Radar:</strong> Automated real-time tracker for online ATC status.</li>
+                            <li><strong>TikTok Broadcasting:</strong> <code>/tiktok_live</code> command with 3-hour auto-cleanup.</li>
+                            <li><strong>Aviation Tools:</strong> Added Cost Index logic to <code>/fuel</code> command.</li>
+                        </ul>
+
+                        <p style="color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; font-size: 0.8rem;">🛡️ AI Security & Moderation</p>
+                        <ul style="padding-left: 1.2rem; margin-bottom: 0.8rem; color: var(--text2);">
+                            <li><strong>Anti-Scam Filter:</strong> Advanced AI security module against phishing.</li>
+                            <li><strong>Image Fingerprinting:</strong> MD5 hashing to block malicious uploads.</li>
+                            <li><strong>Contextual Moderation:</strong> Tone and intent analysis for user intros.</li>
+                        </ul>
+
+                        <p style="color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; font-size: 0.8rem;">🔧 Fixes & Optimizations</p>
+                        <ul style="padding-left: 1.2rem; margin-bottom: 0; color: var(--text2);">
+                            <li><strong>Navigation Accuracy:</strong> Fine-tuned VVTS SID/STAR AIRAC data.</li>
+                            <li><strong>Render Deployments:</strong> Fixed critical crashes in <code>index.js</code>.</li>
+                            <li><strong>Database Migration:</strong> Restored data post-GCP deprecation.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Bot 2 -->
-                <div class="expertise-card" style="border-left: 4px solid var(--primary);">
+                <!-- Bot 2: tk.chill (Admin) -->
+                <div class="expertise-card" style="border-left: 4px solid var(--primary); display: flex; flex-direction: column;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                         <h4><i class="fab fa-python"></i> tk.chill (Admin)</h4>
                         <span class="skill-tag" id="bot2-badge" style="background: #e74c3c; color: white; border: none; font-size: 0.75rem; text-transform: uppercase;">Checking...</span>
                     </div>
                     <p><strong>Status:</strong> <span id="bot2-uptime" style="color: var(--text);">Scanning data...</span></p>
                     
-                    <!-- Sẽ được hiển thị bằng JS nếu Bot ONLINE -->
+                    <!-- Nút bấm hiển thị khi Online -->
                     <div id="bot2-actions" style="display: none; margin-top: 1rem;">
-                        <a href="changelog.html?bot=admin" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
-                            <i class="fas fa-clipboard-list"></i> Changelog & Fixes
-                        </a>
+                        <button onclick="toggleChangelog('bot2-changelog')" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text); font-family: inherit;">
+                            <i class="fas fa-chevron-down"></i> Changelog & Fixes
+                        </button>
+                    </div>
+
+                    <!-- Khung Nội dung Changelog Admin (Ẩn mặc định) -->
+                    <div id="bot2-changelog" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--surface2); border-radius: 8px; font-size: 0.85rem; border: 1px solid var(--border); text-align: left;">
+                        <p style="color: var(--text2);">Systems are operating normally. No recent patches required.</p>
                     </div>
                 </div>
 
@@ -460,6 +491,19 @@
             checkBotStatus(BOT1_URL, 'bot1-badge', 'bot1-uptime', 'bot1-actions');
             checkBotStatus(BOT2_URL, 'bot2-badge', 'bot2-uptime', 'bot2-actions');
         }, 60000);
+        // Hàm hiển thị/ẩn Changelog khi click
+        function toggleChangelog(changelogId) {
+            const box = document.getElementById(changelogId);
+            const buttonIcon = box.previousElementSibling.querySelector('i'); // Lấy cái icon để xoay
+
+            if (box.style.display === 'none' || box.style.display === '') {
+                box.style.display = 'block';
+                buttonIcon.classList.replace('fa-chevron-down', 'fa-chevron-up'); // Đổi icon mũi tên lên
+            } else {
+                box.style.display = 'none';
+                buttonIcon.classList.replace('fa-chevron-up', 'fa-chevron-down'); // Đổi icon mũi tên xuống
+            }
+        }
     </script>
 </body>
 </html>
