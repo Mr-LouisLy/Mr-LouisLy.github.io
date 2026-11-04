@@ -1,381 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Louis Ly · Tech Portfolio</title>
-    <!-- Google Fonts & Font Awesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <style>
-        /* ----- CSS Variables and Reset ----- */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --bg: #f8faff; --surface: #ffffff; --surface2: #f1f4fa;
-            --text: #1a1a2e; --text2: #4a4a6a; --primary: #3b4b9b;
-            --primary-light: #6c7fd8; --primary-dark: #2a3a7a;
-            --accent: #e94f4f; --border: #dce1ed;
-            --shadow: 0 8px 24px rgba(0, 20, 60, 0.08); --radius: 16px;
-            --transition: 0.3s ease;
-        }
-        [data-theme="dark"] {
-            --bg: #0f0f1a; --surface: #1a1a2e; --surface2: #252540;
-            --text: #f0f0f8; --text2: #b0b0d0; --primary: #7c8fd9;
-            --primary-light: #a8b8f0; --primary-dark: #5a6fb0;
-            --accent: #f06262; --border: #3a3a5a;
-            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-        }
-        body {
-            font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text);
-            line-height: 1.6; transition: background var(--transition), color var(--transition);
-            padding: 0 1.5rem 4rem; scroll-behavior: smooth;
-        }
-        .container { max-width: 1200px; margin: 0 auto; }
-        
-        /* ----- Scrollbar ----- */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--surface2); }
-        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Louis Ly · Tech Portfolio</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- CSS Variables and Reset ----- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8faff; --surface: #ffffff; --surface2: #f1f4fa;
+            --text: #1a1a2e; --text2: #4a4a6a; --primary: #3b4b9b;
+            --primary-light: #6c7fd8; --primary-dark: #2a3a7a;
+            --accent: #e94f4f; --border: #dce1ed;
+            --shadow: 0 8px 24px rgba(0, 20, 60, 0.08); --radius: 16px;
+            --transition: 0.3s ease;
+        }
+        [data-theme="dark"] {
+            --bg: #0f0f1a; --surface: #1a1a2e; --surface2: #252540;
+            --text: #f0f0f8; --text2: #b0b0d0; --primary: #7c8fd9;
+            --primary-light: #a8b8f0; --primary-dark: #5a6fb0;
+            --accent: #f06262; --border: #3a3a5a;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text);
+            line-height: 1.6; transition: background var(--transition), color var(--transition);
+            padding: 0 1.5rem 4rem; scroll-behavior: smooth;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* ----- Scrollbar ----- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--surface2); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
 
-        /* ----- Theme Toggle ----- */
-        .theme-toggle {
-            position: fixed; top: 1.5rem; right: 1.5rem; z-index: 999;
-            background: var(--surface); border: 1px solid var(--border); border-radius: 50%;
-            width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.4rem; color: var(--text); cursor: pointer;
-            box-shadow: var(--shadow); transition: all var(--transition);
-        }
-        .theme-toggle:hover { transform: scale(1.05); background: var(--primary); color: #fff; }
+        /* ----- Theme Toggle ----- */
+        .theme-toggle {
+            position: fixed; top: 1.5rem; right: 1.5rem; z-index: 999;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 50%;
+            width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; color: var(--text); cursor: pointer;
+            box-shadow: var(--shadow); transition: all var(--transition);
+        }
+        .theme-toggle:hover { transform: scale(1.05); background: var(--primary); color: #fff; }
 
-        /* ----- Navigation ----- */
-        nav {
-            padding: 1.5rem 0 0.5rem; display: flex; flex-wrap: wrap;
-            justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--border); margin-bottom: 3rem;
-            position: sticky; top: 0; background: var(--bg); z-index: 100;
-        }
-        .nav-brand { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; }
-        .nav-brand span { color: var(--primary); }
-        .nav-links { display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;}
-        .nav-links a {
-            text-decoration: none; color: var(--text2); font-weight: 500; transition: color var(--transition); cursor: pointer;
-        }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 700; }
+        /* ----- Navigation ----- */
+        nav {
+            padding: 1.5rem 0 0.5rem; display: flex; flex-wrap: wrap;
+            justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border); margin-bottom: 3rem;
+            position: sticky; top: 0; background: var(--bg); z-index: 100;
+        }
+        .nav-brand { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; }
+        .nav-brand span { color: var(--primary); }
+        .nav-links { display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;}
+        .nav-links a {
+            text-decoration: none; color: var(--text2); font-weight: 500; transition: color var(--transition); cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 700; }
 
-        /* ----- Hero ----- */
-        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 3.5rem; margin-bottom: 4rem; padding-top: 2rem; }
-        .hero-content { flex: 1 1 300px; }
-        .hero-content .badge {
-            display: inline-block; background: var(--primary-light); color: #fff;
-            padding: 0.3rem 1rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600;
-            letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem;
-        }
-        .hero-content h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 0.5rem; }
-        .hero-content h1 .highlight { color: var(--primary); }
-        .hero-content .subtitle { font-size: 1.2rem; color: var(--text2); font-weight: 600; margin-bottom: 1.2rem; }
-        .hero-content p { color: var(--text2); max-width: 600px; margin-bottom: 2rem; text-align: justify; }
-        .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.8rem;
-            border-radius: 40px; font-weight: 600; text-decoration: none; transition: all var(--transition);
-            border: none; cursor: pointer; font-size: 1rem;
-        }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59, 75, 155, 0.3); }
-        .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
-        .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
-        
-        /* Độ to của Avatar */
-        .hero-avatar { flex: 0 0 380px; text-align: center; display: flex; justify-content: center; }
-        .hero-avatar img { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); border: 8px solid var(--surface); background: var(--surface2); }
+        /* ----- Hero ----- */
+        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 3.5rem; margin-bottom: 4rem; padding-top: 2rem; }
+        .hero-content { flex: 1 1 300px; }
+        .hero-content .badge {
+            display: inline-block; background: var(--primary-light); color: #fff;
+            padding: 0.3rem 1rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem;
+        }
+        .hero-content h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 0.5rem; }
+        .hero-content h1 .highlight { color: var(--primary); }
+        .hero-content .subtitle { font-size: 1.2rem; color: var(--text2); font-weight: 600; margin-bottom: 1.2rem; }
+        .hero-content p { color: var(--text2); max-width: 600px; margin-bottom: 2rem; text-align: justify; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.8rem;
+            border-radius: 40px; font-weight: 600; text-decoration: none; transition: all var(--transition);
+            border: none; cursor: pointer; font-size: 1rem;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59, 75, 155, 0.3); }
+        .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+        
+        .hero-avatar { flex: 0 0 380px; text-align: center; display: flex; justify-content: center; }
+        .hero-avatar img { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); border: 8px solid var(--surface); background: var(--surface2); }
 
-        /* ----- General Section Styles ----- */
-        section { margin-bottom: 4rem; scroll-margin-top: 100px; }
-        .section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
-        .section-title i { color: var(--primary); }
+        /* ----- General Section Styles ----- */
+        section { margin-bottom: 4rem; scroll-margin-top: 100px; }
+        .section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .section-title i { color: var(--primary); }
 
-        /* ----- Grids & Cards ----- */
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 1.5rem; }
-        .skill-tag { background: var(--surface); padding: 0.4rem 1.2rem; border-radius: 30px; font-size: 0.9rem; font-weight: 500; border: 1px solid var(--border); transition: all var(--transition); color: var(--text2); }
-        .skill-tag:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
-        
-        .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-        .expertise-card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all var(--transition); }
-        .expertise-card:hover { transform: translateY(-4px); border-color: var(--primary-light); }
-        .expertise-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary); }
-        .expertise-card p { font-size: 0.9rem; color: var(--text2); }
+        /* ----- Grids & Cards ----- */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-bottom: 1.5rem; }
+        .skill-tag { background: var(--surface); padding: 0.4rem 1.2rem; border-radius: 30px; font-size: 0.9rem; font-weight: 500; border: 1px solid var(--border); transition: all var(--transition); color: var(--text2); }
+        .skill-tag:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+        
+        .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .expertise-card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all var(--transition); }
+        .expertise-card:hover { transform: translateY(-4px); border-color: var(--primary-light); }
+        .expertise-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary); }
+        .expertise-card p { font-size: 0.9rem; color: var(--text2); }
 
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
-        .project-link { text-decoration: none; color: inherit; display: block; }
-        .project-card { background: var(--surface); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all var(--transition); display: flex; flex-direction: column; height: 100%; }
-        .project-link:hover .project-card { transform: translateY(-6px); border-color: var(--primary-light); box-shadow: 0 12px 30px rgba(59, 75, 155, 0.2); }
-        .project-card .icon { font-size: 2rem; color: var(--primary); margin-bottom: 0.75rem; }
-        .project-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text); }
-        .project-card .tags { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; margin: 0.75rem 0 1rem; }
-        .project-card .tags span { background: var(--surface2); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; color: var(--text2); text-transform: uppercase; }
-        .project-card p { color: var(--text2); font-size: 0.95rem; flex: 1; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .project-link { text-decoration: none; color: inherit; display: block; }
+        .project-card { background: var(--surface); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all var(--transition); display: flex; flex-direction: column; height: 100%; }
+        .project-link:hover .project-card { transform: translateY(-6px); border-color: var(--primary-light); box-shadow: 0 12px 30px rgba(59, 75, 155, 0.2); }
+        .project-card .icon { font-size: 2rem; color: var(--primary); margin-bottom: 0.75rem; }
+        .project-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text); }
+        .project-card .tags { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; margin: 0.75rem 0 1rem; }
+        .project-card .tags span { background: var(--surface2); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; color: var(--text2); text-transform: uppercase; }
+        .project-card p { color: var(--text2); font-size: 0.95rem; flex: 1; }
 
-        .achievement-list { display: flex; flex-wrap: wrap; gap: 2rem; }
-        .achievement-item { background: var(--surface); border-radius: var(--radius); padding: 1.5rem 2rem; flex: 1 1 200px; box-shadow: var(--shadow); border: 1px solid var(--border); text-align: center; transition: all var(--transition); }
-        .achievement-item:hover { transform: scale(1.02); border-color: var(--primary-light); }
-        .achievement-item i { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.5rem; }
-        
-        .contact-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.5rem; }
-        .contact-links a { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--surface); padding: 0.7rem 1.6rem; border-radius: 40px; text-decoration: none; color: var(--text); font-weight: 500; border: 1px solid var(--border); transition: all var(--transition); }
-        .contact-links a:hover { border-color: var(--primary); color: #fff; background: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
-        .contact-links a:hover i { color: #fff; }
+        .achievement-list { display: flex; flex-wrap: wrap; gap: 2rem; }
+        .achievement-item { background: var(--surface); border-radius: var(--radius); padding: 1.5rem 2rem; flex: 1 1 200px; box-shadow: var(--shadow); border: 1px solid var(--border); text-align: center; transition: all var(--transition); }
+        .achievement-item:hover { transform: scale(1.02); border-color: var(--primary-light); }
+        .achievement-item i { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.5rem; }
+        
+        .contact-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.5rem; }
+        .contact-links a { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--surface); padding: 0.7rem 1.6rem; border-radius: 40px; text-decoration: none; color: var(--text); font-weight: 500; border: 1px solid var(--border); transition: all var(--transition); }
+        .contact-links a:hover { border-color: var(--primary); color: #fff; background: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .contact-links a:hover i { color: #fff; }
 
-        /* ----- Responsive & Music Player ----- */
-        @media (max-width: 768px) {
-            nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-bottom: 1rem; }
-            .nav-links { gap: 1.2rem; }
-            .hero { flex-direction: column-reverse; text-align: center; gap: 1.5rem; }
-            .hero-content p { margin-left: auto; margin-right: auto; text-align: center; }
-            .hero-buttons { justify-content: center; }
-            .hero-avatar { flex: 0 0 200px; }
-            .hero-avatar img { width: 200px; height: 200px; }
-        }
-        .music-player {
-            position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 999; background: var(--surface);
-            border: 1px solid var(--border); border-radius: 30px; display: flex; align-items: center;
-            padding: 0.5rem; box-shadow: var(--shadow); transition: all var(--transition); gap: 0.2rem;
-        }
-        .music-player:hover { border-color: var(--primary); box-shadow: 0 8px 24px rgba(59, 75, 155, 0.3); }
-        #musicToggleBtn { background: none; border: none; color: var(--text); font-size: 1.2rem; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all var(--transition); }
-        #musicToggleBtn:hover { color: var(--primary); background: var(--surface2); }
-        #volumeSlider { width: 0; opacity: 0; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s; cursor: pointer; accent-color: var(--primary); }
-        .music-player:hover #volumeSlider { width: 80px; opacity: 1; margin: 0 0.5rem; }
-    </style>
+        /* ----- Responsive & Music Player ----- */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-bottom: 1rem; }
+            .nav-links { gap: 1.2rem; }
+            .hero { flex-direction: column-reverse; text-align: center; gap: 1.5rem; }
+            .hero-content p { margin-left: auto; margin-right: auto; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-avatar { flex: 0 0 200px; }
+            .hero-avatar img { width: 200px; height: 200px; }
+        }
+        .music-player {
+            position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 999; background: var(--surface);
+            border: 1px solid var(--border); border-radius: 30px; display: flex; align-items: center;
+            padding: 0.5rem; box-shadow: var(--shadow); transition: all var(--transition); gap: 0.2rem;
+        }
+        .music-player:hover { border-color: var(--primary); box-shadow: 0 8px 24px rgba(59, 75, 155, 0.3); }
+        #musicToggleBtn { background: none; border: none; color: var(--text); font-size: 1.2rem; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all var(--transition); }
+        #musicToggleBtn:hover { color: var(--primary); background: var(--surface2); }
+        #volumeSlider { width: 0; opacity: 0; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s; cursor: pointer; accent-color: var(--primary); }
+        .music-player:hover #volumeSlider { width: 80px; opacity: 1; margin: 0 0.5rem; }
+    </style>
 </head>
 <body>
 
-    <!-- Màn hình Welcome lách luật Autoplay -->
-    <div id="welcome-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f0f1a; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; transition: opacity 0.5s ease;">
-        <h2 style="font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;">Hello! I'm Louis Ly</h2>
-        <p style="color: #b0b0d0; margin-bottom: 2rem;">Ready to explore my tech ecosystem?</p>
-        <button id="enterBtn" style="padding: 12px 30px; font-size: 1.1rem; cursor: pointer; background: #3b4b9b; color: white; border: none; border-radius: 30px; font-weight: 600; box-shadow: 0 8px 24px rgba(59, 75, 155, 0.4); transition: transform 0.2s;">
-            <i class="fas fa-rocket"></i> Enter Portfolio
-        </button>
-    </div>
+    <!-- Màn hình Welcome lách luật Autoplay -->
+    <div id="welcome-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f0f1a; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; transition: opacity 0.5s ease;">
+        <h2 style="font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;">Hello! I'm Louis Ly</h2>
+        <p style="color: #b0b0d0; margin-bottom: 2rem;">Ready to explore my tech ecosystem?</p>
+        <button id="enterBtn" style="padding: 12px 30px; font-size: 1.1rem; cursor: pointer; background: #3b4b9b; color: white; border: none; border-radius: 30px; font-weight: 600; box-shadow: 0 8px 24px rgba(59, 75, 155, 0.4); transition: transform 0.2s;">
+            <i class="fas fa-rocket"></i> Enter Portfolio
+        </button>
+    </div>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <i class="fas fa-moon"></i>
-    </button>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
 
-    <div class="container">
-        
-        <!-- Navigation -->
-        <nav>
-            <div class="nav-brand">Louis<span>Ly</span></div>
-            <div class="nav-links">
-                <a href="#skills" class="nav-item">Skills</a>
-                <a href="#projects" class="nav-item">Projects</a>
-                <a href="#achievements" class="nav-item">Achievements</a>
-                <a href="#contact" class="nav-item">Contact</a>
-            </div>
-        </nav>
+    <div class="container">
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-brand">Louis<span>Ly</span></div>
+            <div class="nav-links">
+                <a href="#skills" class="nav-item">Skills</a>
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#achievements" class="nav-item">Achievements</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+        </nav>
 
-        <header class="hero" id="hero">
-            <div class="hero-content">
-                <div class="badge"><i class="fas fa-code"></i> Tech Innovator & Builder</div>
-                <h1>Ly Thuc Duy <span class="highlight">(Louis Ly)</span></h1>
-                
-                <div class="subtitle">Software Developer · Hardware Engineer · System Architect</div>
-                
-                <p>
-                    Hello! I'm a multi-disciplinary tech innovator from Can Tho, Vietnam. My expertise spans across software engineering, hardware design, and aviation systems. Whether I'm building out the tk.chill ecosystem, coding microcontrollers, or developing virtual ATC tools, my goal is always to deliver high-performance, impactful solutions.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> Explore Work</a>
-                    <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Connect</a>
-                </div>
-            </div>
-            <div class="hero-avatar">
-                <img src="https://github.com/Mr-LouisLy.png" alt="Louis Ly" />
-            </div>
-        </header>
+        <header class="hero" id="hero">
+            <div class="hero-content">
+                <div class="badge"><i class="fas fa-code"></i> Tech Innovator & Builder</div>
+                <h1>Ly Thuc Duy <span class="highlight">(Louis Ly)</span></h1>
+                
+                <div class="subtitle">Software Developer · Hardware Engineer · System Architect</div>
+                
+                <p>
+                    Hello! I'm a multi-disciplinary tech innovator from Can Tho, Vietnam. My expertise spans across software engineering, hardware design, and aviation systems. Whether I'm building out the tk.chill ecosystem, coding microcontrollers, or developing virtual ATC tools, my goal is always to deliver high-performance, impactful solutions.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> Explore Work</a>
+                    <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Connect</a>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <img src="https://github.com/Mr-LouisLy.png" alt="Louis Ly" />
+            </div>
+        </header>
 
-        <section id="skills" class="scroll-section">
-            <h2 class="section-title"><i class="fas fa-cogs"></i> Core Technologies</h2>
-            <div class="skills-grid">
-                <span class="skill-tag">C#</span><span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">C++</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
-                <span class="skill-tag">Rust</span><span class="skill-tag">Haskell</span><span class="skill-tag">Assembly</span>
-                <span class="skill-tag">Arduino</span><span class="skill-tag">Electron</span><span class="skill-tag">OpenAI API</span>
-            </div>
-            <div style="margin-top: 3rem;">
-                <h2 class="section-title"><i class="fas fa-laptop-code"></i> Technical Expertise</h2>
-                <div class="expertise-grid">
-                    <div class="expertise-card"><h4><i class="fas fa-code"></i> Languages</h4><p>Python, JavaScript, HTML, CSS, C++ (Arduino)</p></div>
-                    <div class="expertise-card"><h4><i class="fas fa-globe"></i> Software &amp; Web</h4><p>Tkinter, Discord.py, Next-gen Web Architectures</p></div>
-                    <div class="expertise-card"><h4><i class="fas fa-plane"></i> Aviation Systems</h4><p>Aurora Client, IVAO/VATSIM ATC Operations</p></div>
-                    <div class="expertise-card"><h4><i class="fas fa-microchip"></i> Hardware & Robotics</h4><p>Arduino IDE, ThingBot Controllers, Servo Logic</p></div>
-                </div>
-            </div>
-        </section>
+        <section id="skills" class="scroll-section">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> Core Technologies</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">C#</span><span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">C++</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+                <span class="skill-tag">Rust</span><span class="skill-tag">Haskell</span><span class="skill-tag">Assembly</span>
+                <span class="skill-tag">Arduino</span><span class="skill-tag">Electron</span><span class="skill-tag">OpenAI API</span>
+            </div>
+            <div style="margin-top: 3rem;">
+                <h2 class="section-title"><i class="fas fa-laptop-code"></i> Technical Expertise</h2>
+                <div class="expertise-grid">
+                    <div class="expertise-card"><h4><i class="fas fa-code"></i> Languages</h4><p>Python, JavaScript, HTML, CSS, C++ (Arduino)</p></div>
+                    <div class="expertise-card"><h4><i class="fas fa-globe"></i> Software &amp; Web</h4><p>Tkinter, Discord.py, Next-gen Web Architectures</p></div>
+                    <div class="expertise-card"><h4><i class="fas fa-plane"></i> Aviation Systems</h4><p>Aurora Client, IVAO/VATSIM ATC Operations</p></div>
+                    <div class="expertise-card"><h4><i class="fas fa-microchip"></i> Hardware & Robotics</h4><p>Arduino IDE, ThingBot Controllers, Servo Logic</p></div>
+                </div>
+            </div>
+        </section>
 
-        <section id="projects" class="scroll-section">
-            <h2 class="section-title"><i class="fas fa-star"></i> Featured Projects</h2>
-            <div class="projects-grid">
-                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                    <div class="project-card"><div class="icon"><i class="fas fa-store"></i></div><h3>tk.chill Shop</h3><div class="tags"><span>E‑commerce</span><span>Flight Sim</span></div><p>Digital distribution platform for MSFS 2020 add‑ons, liveries & premium content.</p></div>
-                </a>
-                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                    <div class="project-card"><div class="icon"><i class="fas fa-desktop"></i></div><h3>tk.chill App</h3><div class="tags"><span>Electron</span><span>Installer</span></div><p>High‑performance desktop client that seamlessly delivers and installs digital assets from the shop.</p></div>
-                </a>
-                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                    <div class="project-card"><div class="icon"><i class="fab fa-discord"></i></div><h3>tk.chillbot</h3><div class="tags"><span>Discord</span><span>Automation</span></div><p>Advanced Discord bot on Render with GitHub sync, VATSIM SSO integration & monitoring.</p></div>
-                </a>
-                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                    <div class="project-card"><div class="icon"><i class="fas fa-cloud-sun"></i></div><h3>AWOS (VVTS)</h3><div class="tags"><span>Electron</span><span>ATC</span></div><p>Automated Weather Observing System for virtual ATC – real‑time METAR, runway config, Euroscope sync.</p></div>
-                </a>
-                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                    <div class="project-card"><div class="icon"><i class="fas fa-robot"></i></div><h3>ThingBot Controller</h3><div class="tags"><span>Arduino</span><span>Robotics</span></div><p>Hardware logic for reading sensors and controlling DC motors / servos with precision.</p></div>
-                </a>
-                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
-                    <div class="project-card"><div class="icon"><i class="fas fa-trophy"></i></div><h3>Competitive Robotics</h3><div class="tags"><span>C++</span><span>Tournament</span></div><p>Robust hardware rules and operational logic for competitive robot tournaments.</p></div>
-                </a>
-            </div>
-        </section>
+        <section id="projects" class="scroll-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Featured Projects</h2>
+            <div class="projects-grid">
+                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                    <div class="project-card"><div class="icon"><i class="fas fa-store"></i></div><h3>tk.chill Shop</h3><div class="tags"><span>E‑commerce</span><span>Flight Sim</span></div><p>Digital distribution platform for MSFS 2020 add‑ons, liveries & premium content.</p></div>
+                </a>
+                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                    <div class="project-card"><div class="icon"><i class="fas fa-desktop"></i></div><h3>tk.chill App</h3><div class="tags"><span>Electron</span><span>Installer</span></div><p>High‑performance desktop client that seamlessly delivers and installs digital assets from the shop.</p></div>
+                </a>
+                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                    <div class="project-card"><div class="icon"><i class="fab fa-discord"></i></div><h3>tk.chillbot</h3><div class="tags"><span>Discord</span><span>Automation</span></div><p>Advanced Discord bot on Render with GitHub sync, VATSIM SSO integration & monitoring.</p></div>
+                </a>
+                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                    <div class="project-card"><div class="icon"><i class="fas fa-cloud-sun"></i></div><h3>AWOS (VVTS)</h3><div class="tags"><span>Electron</span><span>ATC</span></div><p>Automated Weather Observing System for virtual ATC – real‑time METAR, runway config, Euroscope sync.</p></div>
+                </a>
+                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                    <div class="project-card"><div class="icon"><i class="fas fa-robot"></i></div><h3>ThingBot Controller</h3><div class="tags"><span>Arduino</span><span>Robotics</span></div><p>Hardware logic for reading sensors and controlling DC motors / servos with precision.</p></div>
+                </a>
+                <a href="https://github.com/Mr-LouisLy" target="_blank" class="project-link">
+                    <div class="project-card"><div class="icon"><i class="fas fa-trophy"></i></div><h3>Competitive Robotics</h3><div class="tags"><span>C++</span><span>Tournament</span></div><p>Robust hardware rules and operational logic for competitive robot tournaments.</p></div>
+                </a>
+            </div>
+        </section>
 
-        <section id="achievements" class="scroll-section">
-            <h2 class="section-title"><i class="fas fa-medal"></i> Awards & Achievements</h2>
-            <div class="achievement-list">
-                <div class="achievement-item">
-                    <i class="fas fa-trophy" style="color: #FFD700;"></i>
-                    <h4>National Robotics 1st Prize</h4>
-                    <p>National Robotics Competition · Advanced hardware logic & system integration</p>
-                </div>
-                <div class="achievement-item">
-                    <i class="fas fa-award" style="color: #FFD700;"></i>
-                    <h4>StemCo Math Gold & 3rd Global</h4>
-                    <p>StemCo 2026 · National University of Singapore · Top 3 Worldwide</p>
-                </div>
-                <div class="achievement-item">
-                    <i class="fas fa-crown" style="color: #FFD700;"></i>
-                    <h4>HK Math Olympiad Champion</h4>
-                    <p>Hong Kong International Mathematical Olympiad · Champion</p>
-                </div>
-            </div>
-        </section>
-        
-        <section id="contact" class="scroll-section">
-            <h2 class="section-title"><i class="fas fa-envelope"></i> Let's Connect</h2>
-            <p class="text-muted" style="margin-bottom: 1rem;">I'm always open to discuss new ideas, tech collaborations, or just chat about aviation.</p>
-            <div class="contact-links">
-                <a href="mailto:lthucduy@gmail.com"><i class="fas fa-envelope"></i> lthucduy@gmail.com</a>
-                <a href="https://github.com/Mr-LouisLy" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://www.facebook.com/louisly1201/" target="_blank"><i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook</a>
-                <a href="https://www.instagram.com/ly_thuc_duy/" target="_blank"><i class="fab fa-instagram" style="color: #E4405F;"></i> Instagram</a>
-                <a href="https://www.linkedin.com/in/louis-ly-175893427" target="_blank"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn</a>
-                <a href="https://open.spotify.com/user/31r4hz2raev5xfojoskwirzw7p5m?si=2f03592721ca4975" target="_blank"><i class="fab fa-spotify" style="color: #1DB954;"></i> Spotify</a>
-                <a href="https://music.apple.com/profile/lthucduy" target="_blank"><i class="fab fa-apple" style="color: #FA243C;"></i> Apple Music</a>
-            </div>
-        </section>
+        <section id="achievements" class="scroll-section">
+            <h2 class="section-title"><i class="fas fa-medal"></i> Awards & Achievements</h2>
+            <div class="achievement-list">
+                <div class="achievement-item">
+                    <i class="fas fa-trophy" style="color: #FFD700;"></i>
+                    <h4>National Robotics 1st Prize</h4>
+                    <p>National Robotics Competition · Advanced hardware logic & system integration</p>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-award" style="color: #FFD700;"></i>
+                    <h4>StemCo Math Gold & 3rd Global</h4>
+                    <p>StemCo 2026 · National University of Singapore · Top 3 Worldwide</p>
+                </div>
+                <div class="achievement-item">
+                    <i class="fas fa-crown" style="color: #FFD700;"></i>
+                    <h4>HK Math Olympiad Champion</h4>
+                    <p>Hong Kong International Mathematical Olympiad · Champion</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="scroll-section">
+            <h2 class="section-title"><i class="fas fa-envelope"></i> Let's Connect</h2>
+            <p class="text-muted" style="margin-bottom: 1rem;">I'm always open to discuss new ideas, tech collaborations, or just chat about aviation.</p>
+            <div class="contact-links">
+                <a href="mailto:lthucduy@gmail.com"><i class="fas fa-envelope"></i> lthucduy@gmail.com</a>
+                <a href="https://github.com/Mr-LouisLy" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.facebook.com/louisly1201/" target="_blank"><i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook</a>
+                <a href="https://www.instagram.com/ly_thuc_duy/" target="_blank"><i class="fab fa-instagram" style="color: #E4405F;"></i> Instagram</a>
+                <a href="https://www.linkedin.com/in/louis-ly-175893427" target="_blank"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn</a>
+                <a href="https://open.spotify.com/user/31r4hz2raev5xfojoskwirzw7p5m?si=2f03592721ca4975" target="_blank"><i class="fab fa-spotify" style="color: #1DB954;"></i> Spotify</a>
+                <a href="https://music.apple.com/profile/lthucduy" target="_blank"><i class="fab fa-apple" style="color: #FA243C;"></i> Apple Music</a>
+            </div>
+        </section>
 
-        <!-- Footer -->
-        <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text2); font-size: 0.9rem;">
-            &copy; 2026 Louis Ly · Built with <i class="fas fa-heart" style="color: var(--accent);"></i>
-        </footer>
+        <!-- Footer -->
+        <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text2); font-size: 0.9rem;">
+            &copy; 2026 Louis Ly · Built with <i class="fas fa-heart" style="color: var(--accent);"></i>
+        </footer>
 
-    </div>
+    </div>
 
-    <!-- Music Player -->
-    <div class="music-player" id="musicPlayer">
-        <button id="musicToggleBtn" aria-label="Play/Pause Music">
-            <i class="fas fa-volume-mute"></i>
-        </button>
-        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.3" aria-label="Volume" />
-    </div>
-    <audio id="bg-music" loop preload="auto"><source src="chill.mp3" type="audio/mpeg"></audio>
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button id="musicToggleBtn" aria-label="Play/Pause Music">
+            <i class="fas fa-volume-mute"></i>
+        </button>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.3" aria-label="Volume" />
+    </div>
+    <audio id="bg-music" loop preload="auto"><source src="chill.mp3" type="audio/mpeg"></audio>
 
-    <script>
-        // 1. Logic Âm thanh
-        const music = document.getElementById('bg-music');
-        const musicToggleBtn = document.getElementById('musicToggleBtn');
-        const musicIcon = musicToggleBtn.querySelector('i');
-        const volumeSlider = document.getElementById('volumeSlider');
-        let isPlaying = false;
-        music.volume = 0.3;
+    <script>
+        // 1. Logic Âm thanh
+        const music = document.getElementById('bg-music');
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const musicIcon = musicToggleBtn.querySelector('i');
+        const volumeSlider = document.getElementById('volumeSlider');
+        let isPlaying = false;
+        music.volume = 0.3;
 
-        const welcomeOverlay = document.getElementById('welcome-overlay');
-        const enterBtn = document.getElementById('enterBtn');
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        const enterBtn = document.getElementById('enterBtn');
 
-        enterBtn.addEventListener('click', () => {
-            welcomeOverlay.style.opacity = '0';
-            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 500);
-            music.play().then(() => {
-                isPlaying = true;
-                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
-            }).catch(e => console.log("Autoplay block:", e));
-        });
+        enterBtn.addEventListener('click', () => {
+            welcomeOverlay.style.opacity = '0';
+            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 500);
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }).catch(e => console.log("Autoplay block:", e));
+        });
 
-        musicToggleBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                music.pause();
-                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
-            } else {
-                music.play();
-                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
-            }
-            isPlaying = !isPlaying;
-        });
+        musicToggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+            } else {
+                music.play();
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }
+            isPlaying = !isPlaying;
+        });
 
-        volumeSlider.addEventListener('input', (e) => {
-            music.volume = e.target.value;
-            if (music.volume == 0) {
-                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
-            } else if (isPlaying) {
-                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
-            }
-        });
+        volumeSlider.addEventListener('input', (e) => {
+            music.volume = e.target.value;
+            if (music.volume == 0) {
+                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+            } else if (isPlaying) {
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }
+        });
 
-        // 2. Dark/Light Mode
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
-        const currentTheme = localStorage.getItem('theme');
-        
-        if (currentTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            icon.classList.replace('fa-moon', 'fa-sun');
-        }
+        // 2. Dark/Light Mode
+        const toggleBtn = document.getElementById('themeToggle');
+        const icon = toggleBtn.querySelector('i');
+        const currentTheme = localStorage.getItem('theme');
+        
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
 
-        toggleBtn.addEventListener('click', () => {
-            const theme = document.documentElement.getAttribute('data-theme');
-            if (theme === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                icon.classList.replace('fa-sun', 'fa-moon');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                icon.classList.replace('fa-moon', 'fa-sun');
-            }
-        });
+        toggleBtn.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
 
-        // 3. Highlight Menu (ScrollSpy)
-        const sections = document.querySelectorAll('.scroll-section');
-        const navLinks = document.querySelectorAll('.nav-links a.nav-item');
+        // 3. Highlight Menu (ScrollSpy)
+        const sections = document.querySelectorAll('.scroll-section');
+        const navLinks = document.querySelectorAll('.nav-links a.nav-item');
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
 
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').includes(current)) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
 </body>
-</html> 
+</html>
